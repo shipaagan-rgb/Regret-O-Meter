@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regret-O-Meter | Spend with perspective</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--panel:#121d2b;--line:#273548;--muted:#9cacc0;--text:#eef5fc;--green:#43dfaa;--amber:#ffb479}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#192d3a 0%,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}.shell{max-width:1180px;margin:auto;padding:24px}.top,.row,.actions{display:flex;align-items:center;gap:12px}.top{justify-content:space-between;margin-bottom:38px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:21px;letter-spacing:-.8px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#143d35;color:var(--green);border:1px solid #28624f}.trophy{border:1px solid #275544;background:#102b25;border-radius:14px;padding:9px 16px;color:var(--green);display:flex;align-items:center;gap:10px}.trophy small{display:block;color:#a7c8bb;font-size:11px}.trophy strong{font-size:15px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--green);font-weight:700}.hero{margin-bottom:26px}.hero h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.055em;line-height:1.08;margin:8px 0 12px}.hero p,.muted{color:var(--muted)}.hero p{font-size:17px;margin:0}.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:20px;align-items:start}.panel{background:linear-gradient(145deg,#162232,#111b28);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 30px #0002}.panel h2{font-size:21px;letter-spacing:-.7px;margin:0 0 4px}.sub{font-size:13px;color:var(--muted);margin:0 0 20px}.field{display:block;margin:14px 0}.field span,.label{display:block;font-weight:600;font-size:13px;color:#cbd8e7;margin-bottom:6px}input,select{width:100%;border:1px solid #35465d;border-radius:10px;background:#0c1521;color:var(--text);padding:10px 12px;min-width:0}input[type=range]{padding:0;accent-color:var(--green)}.rate{border-radius:12px;padding:14px;background:#102d27;border:1px solid #245443;margin-top:18px;color:var(--green)}.rate strong{display:block;font-size:25px;letter-spacing:-1px}.divider{height:1px;background:var(--line);margin:22px 0}.main{display:grid;gap:20px}.presets,.seg,.actions{display:flex;gap:8px;flex-wrap:wrap}.chip,.seg button,.secondary{border:1px solid #35465d;background:#192638;color:#dce8f5;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;transition:background .18s,transform .18s,border-color .18s}.chip:hover,.secondary:hover,.seg button:hover{background:#24364b;border-color:#58708b}.seg{background:#0c1521;padding:4px;border:1px solid var(--line);border-radius:13px;flex-wrap:nowrap}.seg button{flex:1;border:0;background:transparent}.seg button[aria-pressed=true]{background:#224438;color:var(--green)}.fields{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.metric{background:#101a27;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:132px}.metric .k{font-size:12px;font-weight:600;color:var(--muted)}.metric strong{display:block;font-size:clamp(19px,2.2vw,28px);letter-spacing:-1px;color:var(--amber);margin:7px 0;line-height:1.2;overflow-wrap:anywhere}.metric:last-child strong{color:var(--green)}.metric small{color:var(--muted);font-size:11px}.track{height:5px;border-radius:6px;background:#26364a;overflow:hidden;margin-top:8px}.fill{height:100%;background:var(--amber);transition:width .2s}.actions{margin-top:18px}.primary{background:var(--green);border:1px solid var(--green);color:#08241a;font-weight:750;border-radius:11px;padding:11px 16px;transition:filter .18s,transform .18s}.primary:hover{filter:brightness(1.12)}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}.actions>*{flex:1}.vault-head{justify-content:space-between;align-items:flex-start}.badge{font-size:11px;border:1px solid #37516a;color:#b7c9dc;padding:4px 9px;border-radius:20px;white-space:nowrap}.empty{border:1px dashed #39495d;border-radius:14px;padding:24px;text-align:center;color:var(--muted)}.entry{border:1px solid var(--line);background:#101a27;border-radius:13px;padding:14px;margin-top:10px}.entry .row{justify-content:space-between;flex-wrap:wrap}.timer{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}.entry h3{margin:0;font-size:16px}.entry p{margin:5px 0;color:var(--muted);font-size:13px}.entry .actions{margin-top:10px}.footer{color:#8193aa;font-size:12px;margin:22px 0;text-align:center}.notice{color:var(--green);min-height:22px;font-size:13px;margin-top:8px}.hidden{display:none!important}.icon{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.profile{display:block}.shell{padding:16px}.top{margin-bottom:24px}.panel{padding:17px}}@media(max-width:540px){.metrics{grid-template-columns:1fr}.metric{min-height:0}.fields{grid-template-columns:1fr;gap:0}.brand{font-size:17px}.mark{width:34px;height:34px}.trophy{padding:7px 9px}.trophy .icon{display:none}.top{gap:6px}.trophy strong{font-size:12px}.actions>*{flex:auto}.hero p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+ /* Layered surfaces and motion */
+:root{--bg:#080f19;--panel:#111d2d;--line:rgba(213,233,255,.12);--green:#54e6b2;--amber:#ffba85;--muted:#a4b4c8}
+body{background:radial-gradient(ellipse 750px 390px at 38% -8%,#17463f 0%,transparent 75%),radial-gradient(ellipse 500px 350px at 95% 10%,#142738 0%,transparent 75%),var(--bg);background-attachment:fixed}
+body,button,input,select,.timer,strong,.metric,.trophy,.rate{font-variant-numeric:tabular-nums}
+.shell{max-width:1240px;padding:28px 28px 36px}.top{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.brand{letter-spacing:-1px}.mark{background:linear-gradient(145deg,#225b49,#10362e);box-shadow:inset 0 1px 0 #ffffff25,0 0 28px #45e1a518}
+.hero{padding:4px 0 8px}.hero h1{font-weight:740;background:linear-gradient(110deg,#fff 10%,#c9e6de 78%);background-clip:text;color:transparent}.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px #54e6b280}
+.panel{background:linear-gradient(145deg,rgba(25,39,56,.86),rgba(14,24,38,.88));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff0b,0 18px 48px #0003;border-radius:22px}
+.panel h2{display:flex;align-items:center;gap:9px;font-weight:680}.section-icon{color:var(--green);width:20px;height:20px;flex:none}
+input,select{background:rgba(7,16,28,.7);border-color:#ffffff20;box-shadow:inset 0 1px 2px #0003;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus{border-color:#54e6b280;box-shadow:0 0 0 3px #54e6b217}
+.rate,.trophy{background:linear-gradient(135deg,#173d34,#10271f);border:1px solid #54e6b233;box-shadow:inset 0 1px 0 #ffffff0d}
+.trophy{border-radius:16px}.trophy strong{display:block;transform-origin:right center}
+.chip,.secondary,.seg button{display:inline-flex;align-items:center;justify-content:center;gap:7px}.chip{border-radius:999px;background:#ffffff08;border-color:#ffffff20;padding:9px 13px}
+.btn-icon{width:16px;height:16px;flex:none}.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#77efc4,#38dba1);border-color:#72edbe;box-shadow:0 5px 20px #35d99d30,inset 0 1px 0 #ffffff55;transition:transform .2s,box-shadow .2s,filter .2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px #35d99d50}.primary:active{transform:translateY(0) scale(.98)}
+.metrics{gap:12px}.metric{background:linear-gradient(150deg,#172538,#101b2b);border:1px solid #ffffff16;box-shadow:inset 0 1px 0 #ffffff0b;border-radius:16px;min-height:166px;display:flex;flex-direction:column;align-items:flex-start}
+.metric .k{color:#b3c3d6}.metric strong{font-weight:700}.metric small{line-height:1.4}.metric-visual{width:100%;margin-top:auto;padding-top:12px}
+.shift{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}.segment{height:12px;background:#ffffff12;border-radius:3px;overflow:hidden}.segment i{display:block;height:100%;background:linear-gradient(90deg,#f79d65,#ffd39a);border-radius:3px}
+.track{height:7px;background:#ffffff13;margin-top:0}.fill{background:linear-gradient(90deg,#f49869,#ffd198);border-radius:6px}
+.visual-caption{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.compare{display:flex;flex-direction:column;gap:5px}.compare-line{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:var(--muted)}.growth{display:inline-block;border:1px solid #54e6b23b;background:#54e6b214;color:var(--green);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;overflow-wrap:anywhere}
+.entry{background:linear-gradient(125deg,#1a293a,#101b29);border:1px solid #ffffff1b;border-radius:16px;padding:17px;box-shadow:inset 0 1px 0 #ffffff0a}.vault-title{display:flex;align-items:center;gap:9px;min-width:0}.vault-title h3{overflow-wrap:anywhere}.lock-wrap{width:32px;height:32px;display:grid;place-items:center;background:#ffb47916;color:var(--amber);border:1px solid #ffb47930;border-radius:10px;flex:none}
+.vault-progress{height:5px;background:#ffffff12;border-radius:8px;overflow:hidden;margin:12px 0 5px}.vault-progress i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#f29c67,#ffd095);transition:width .7s linear}
+.timer{font-size:13px;letter-spacing:.025em}.decision{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.notice{position:fixed;bottom:24px;right:24px;z-index:10;max-width:min(400px,calc(100vw - 32px));background:#172b29;color:#dff9ef;border:1px solid #54e6b24d;border-radius:14px;padding:13px 17px;box-shadow:0 12px 35px #0005;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .22s,transform .22s;margin:0}
+.notice.visible{opacity:1;transform:translateY(0)}.confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti-piece{position:absolute;top:0;width:7px;height:11px;border-radius:2px;animation:burst 1.15s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes burst{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+@media(max-width:850px){.shell{padding:16px}.top{margin-bottom:24px}}@media(min-width:851px) and (max-width:1050px){.metrics{grid-template-columns:1fr}.metric{min-height:120px}.metric-visual{max-width:320px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.app-nav{display:flex;gap:5px;padding:5px;border:1px solid var(--line);background:#101b2bba;border-radius:15px;width:fit-content;margin:-16px 0 28px;backdrop-filter:blur(14px)}
+.app-nav button{display:flex;align-items:center;gap:8px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:10px;padding:9px 15px;font-weight:650;font-size:13px}
+.app-nav button[aria-selected=true]{background:#214438;color:var(--green);border-color:#54e6b23b;box-shadow:inset 0 1px 0 #ffffff0b}
+.ledger-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;margin-top:20px;align-items:start}
+.ledger-editor{resize:vertical;min-height:270px;width:100%;background:#091421;color:var(--text);border:1px solid #ffffff20;border-radius:13px;padding:15px;font:14px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.ledger-editor:focus{outline:2px solid #54e6b280;outline-offset:2px}
+.ledger-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.ledger-tools label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+.ledger-tools input,.check-row input{width:17px;height:17px;accent-color:var(--green);flex:none}
+.ledger-row{display:flex;align-items:center;gap:10px;padding:11px 10px;border-bottom:1px solid var(--line);min-width:0}
+.ledger-row:last-child{border-bottom:0}.ledger-row input[type=text]{flex:1;width:0;border:1px solid transparent;background:transparent;padding:5px 4px;box-shadow:none}
+.ledger-row input[type=text]:focus{border-color:#54e6b260;background:#0b1725}
+.ledger-row.settled input[type=text]{color:var(--muted);text-decoration:line-through}
+.ledger-note{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:10px 12px;border-left:2px solid #ffffff20;margin:8px 0}
+.ledger-badge{white-space:nowrap;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+.ledger-badge.in{color:var(--green);background:#54e6b218;border:1px solid #54e6b230}
+.ledger-badge.out{color:var(--amber);background:#ffba8518;border:1px solid #ffba8530}
+.ledger-badge.neutral{color:var(--muted);background:#ffffff0a}
+.ledger-summary{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:linear-gradient(135deg,#19382f88,#152335);border:1px solid #54e6b22d;border-radius:18px;padding:18px}
+.ledger-summary div{min-width:0}.ledger-summary small{display:block;color:var(--muted);font-size:12px}.ledger-summary strong{display:block;font-size:clamp(18px,3vw,30px);letter-spacing:-1px;overflow-wrap:anywhere}
+.positive{color:var(--green)}.negative{color:var(--amber)}.ledger-help{color:var(--muted);font-size:12px;margin:8px 0 0}
+@media(max-width:800px){.ledger-layout{grid-template-columns:1fr}.app-nav{margin-top:0}}
+@media(max-width:480px){.ledger-summary{grid-template-columns:1fr;gap:8px}.app-nav{width:100%}.app-nav button{flex:1;justify-content:center}}
+/* Comfortable form fields */
+input:not([type="checkbox"]):not([type="radio"]),select{
+  border-radius:12px;
+  padding:10px 16px;
+}
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a4b4c8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+}
+.ledger-row input[type="text"]{padding:10px 16px;border-radius:12px}
+/* Prevent clipping of heading descenders and form borders. */
+.hero h1{
+  padding-bottom:0.5rem;
+  line-height:1.5;
+  overflow:visible;
+}
+.field:has(#incomeType){
+  height:auto;
+  max-height:none;
+  overflow:visible;
+}
+#incomeType{
+  box-sizing:border-box;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+  border:1px solid rgba(51,65,85,.8);
+  background-color:rgba(2,6,23,.6);
+  border-radius:12px;
+  padding:10px 40px 10px 16px;
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="meter" viewBox="0 0 24 24"><path d="M3 17a9 9 0 1 1 18 0M5 20h14M12 14l5-6"/><circle cx="12" cy="14" r="1.5"/></symbol>
+<symbol id="trophyIcon" viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-5 2h10"/></symbol>
+<symbol id="ic-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 9V6a3 3 0 0 1 3-3h12M21 12h-5a2 2 0 0 0 0 4h5"/></symbol><symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="ic-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="ic-coffee" viewBox="0 0 24 24"><path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 9h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3"/></symbol><symbol id="ic-bag" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5zM8 9V6a4 4 0 0 1 8 0v3"/></symbol><symbol id="ic-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></symbol><symbol id="ic-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></symbol><symbol id="ic-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></symbol><symbol id="ic-forward" viewBox="0 0 24 24"><path d="m3 5 8 7-8 7zM12 5l8 7-8 7z"/></symbol></svg>
+<div class="shell">
+<header class="top">
+<div class="brand"><div class="mark"><svg class="icon"><use href="#meter"/></svg></div>Regret-O-Meter</div>
+<div class="trophy"><svg class="icon"><use href="#trophyIcon"/></svg><div><small>Money &amp; life-hours saved</small><strong id="trophy">$0.00 · 0h 0m</strong></div></div>
+</header>
+<nav class="app-nav" aria-label="Workspace sections">
+<button id="tabCalculator" type="button" aria-selected="true">Impulse Calculator</button>
+<button id="tabLedger" type="button" aria-selected="false">Smart Ledger</button>
+</nav>
+<div id="calculatorView">
+<section class="hero"><div class="eyebrow">Mindful spending dashboard</div><h1>Before you buy, pause.</h1><p>See the real cost of an impulse in life-hours, then give yourself time to decide.</p></section>
+<div class="layout">
+<aside class="panel profile">
+<h2><svg class="icon section-icon" aria-hidden="true"><use href="#ic-wallet"/></svg>Your baseline</h2><p class="sub">Personalize the numbers. Everything stays in this browser.</p>
+<label class="field"><span>Income type</span><select id="incomeType"><option value="hourly">Hourly wage</option><option value="annual">Annual salary</option><option value="monthly">Monthly allowance / income</option></select></label>
+<label class="field"><span id="incomeLabel">Hourly wage ($)</span><input id="income" type="number" min="0" max="100000000" step="any" value="25"></label>
+<label class="field"><span>Estimated tax rate (%)</span><input id="tax" type="number" min="0" max="99" step="any" value="20"></label>
+<div class="rate"><small>Take-home hourly rate</small><strong id="rate">$20.00</strong></div>
+<p class="sub" style="margin:8px 0 0">Salary and monthly income assume 40 hours/week, 52 weeks/year.</p>
+<div class="divider"></div>
+<h2><svg class="icon section-icon" aria-hidden="true"><use href="#ic-target"/></svg>Savings goal</h2>
+<label class="field"><span>Goal name</span><input id="goalName" maxlength="80" value="Flight to Tokyo"></label>
+<label class="field"><span>Goal amount ($)</span><input id="goalAmount" type="number" min="0.01" max="100000000" step="any" value="1200"></label>
+</aside>
+<main class="main">
+<section class="panel">
+<h2><svg class="icon section-icon" aria-hidden="true"><use href="#ic-activity"/></svg>Life-hours calculator</h2><p class="sub">Try a preset or enter something you’re thinking of buying.</p>
+<div class="presets">
+<button class="chip" data-preset="latte"><svg class="icon btn-icon" aria-hidden="true"><use href="#ic-coffee"/></svg>$6.50 Latte</button><button class="chip" data-preset="shoes"><svg class="icon btn-icon" aria-hidden="true"><use href="#ic-bag"/></svg>$140 Sneakers</button><button class="chip" data-preset="stream"><svg class="icon btn-icon" aria-hidden="true"><use href="#ic-play"/></svg>$19.99/mo Streaming</button>
+</div>
+<div class="divider"></div>
+<div class="fields">
+<label class="field" style="margin-top:0"><span>Item name</span><input id="itemName" maxlength="80" value="Iced Latte"></label>
+<label class="field" style="margin-top:0"><span>Price ($)</span><input id="price" type="number" min="0.01" max="100000000" step="0.01" value="6.50"></label>
+</div>
+<div class="label">Purchase frequency</div>
+<div class="seg"><button id="once" aria-pressed="true">One-Time Purchase</button><button id="monthly" aria-pressed="false">Monthly Subscription</button></div>
+<div class="metrics" aria-live="polite">
+<div class="metric"><div class="k">True Life Cost</div><strong id="life">0h 20m</strong><small id="lifeNote">Post-tax work for this payment</small><div class="metric-visual"><div id="shiftBar" class="shift" aria-hidden="true"></div><span id="shiftNote" class="visual-caption"></span></div></div>
+<div class="metric"><div class="k">Goal Theft</div><strong id="theft">0.54%</strong><small id="goalNote">of Flight to Tokyo</small><div class="metric-visual"><div class="track"><div class="fill" id="goalFill"></div></div><span class="visual-caption">Share of goal</span></div></div>
+<div class="metric"><div class="k">5-Year Opportunity Cost</div><strong id="future">$0</strong><small id="futureNote">One-time investment at 8% annual return</small><div class="metric-visual compare"><span id="growth" class="growth"></span><div class="compare-line"><span>Paid</span><span id="paid"></span></div></div></div>
+</div>
+<p class="sub" style="margin:10px 0 0">Goal theft compares one payment with your goal. Investment estimates assume 8% annual nominal return, compounded monthly; returns are not guaranteed.</p>
+<div class="actions"><button class="secondary" id="buy"><svg class="icon btn-icon" aria-hidden="true"><use href="#ic-card"/></svg>Buy Anyway</button><button class="primary" id="freeze"><svg class="icon btn-icon" aria-hidden="true"><use href="#ic-snow"/></svg>Freeze for 24 Hours</button></div>
+<div class="notice" id="notice" role="status"></div>
+</section>
+<section class="panel">
+<div class="row vault-head"><div><h2><svg class="icon section-icon" aria-hidden="true"><use href="#ic-lock"/></svg>24-Hour Impulse Vault</h2><p class="sub">Let the timer run, then decide what still matters.</p></div><span class="badge" id="count">0 items</span></div>
+<button class="secondary" id="fast"><svg class="icon btn-icon" aria-hidden="true"><use href="#ic-forward"/></svg>Fast-Forward 24h Demo</button>
+<div id="vault"></div>
+</section>
+</main>
+</div>
+</div>
+<section id="ledgerView" class="hidden" aria-label="Smart Ledger">
+<div class="hero"><div class="eyebrow">Personal notebook</div><h1>Smart Ledger.</h1><p>Capture plans in your own words and see your numbers add up as you write.</p></div>
+<div class="ledger-layout">
+<section class="panel">
+<h2><svg class="icon section-icon" aria-hidden="true"><use href="#ic-wallet"/></svg>Smart scratchpad</h2>
+<p class="sub">Write a bullet for money in or out. Other lines stay as notes.</p>
+<label class="label" for="ledgerText">Notebook text</label>
+<textarea class="ledger-editor" id="ledgerText" spellcheck="true" aria-describedby="ledgerHelp"></textarea>
+<div class="ledger-tools"><button type="button" class="secondary" id="addLedgerLine">+ Add checklist line</button></div>
+<p class="ledger-help" id="ledgerHelp">Start a line with → (type -&gt;), -, *, or [ ]. Use [x] for a checked line. Include an amount and a keyword such as “earned” or “rent”.</p>
+</section>
+<section class="panel">
+<h2><svg class="icon section-icon" aria-hidden="true"><use href="#ic-activity"/></svg>Live mini-ledger</h2>
+<p class="sub">Check off settled items or edit a row directly. Plain notes do not affect totals.</p>
+<div class="ledger-tools"><label><input id="includeSettled" type="checkbox"> Include settled items in totals</label></div>
+<div id="ledgerRows"></div>
+</section>
+</div>
+<div class="ledger-summary" aria-live="polite">
+<div><small>Total In</small><strong class="positive" id="totalIn">+$0.00</strong></div>
+<div><small>Total Out</small><strong class="negative" id="totalOut">-$0.00</strong></div>
+<div><small>Net Total</small><strong id="netTotal">$0.00</strong></div>
+</div>
+<p class="ledger-help">Your notebook is saved in this browser. Uncheck “Include settled items” to see pending amounts only.</p>
+</section>
+<footer class="footer">Private by design · Saved locally on this device · Estimates are for education</footer>
+</div>
+<div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+<script>
+const $=id=>document.getElementById(id);
+const DAY=86400000, KEY='regret-o-meter-v1';
+const defaults={incomeType:'hourly',income:25,tax:20,goalName:'Flight to Tokyo',goalAmount:1200,vault:[],savedMoney:0,savedMinutes:0};
+let state={...defaults}, frequency='once';
+let storageOK=true;
+try{const raw=JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&typeof raw==='object')state={...defaults,...raw};}catch(e){storageOK=false}
+if(!Array.isArray(state.vault))state.vault=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){storageOK=false}}
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
+const num=id=>Number($(id).value);
+function duration(minutes){const m=Math.max(0,Math.round(minutes));return Math.floor(m/60)+'h '+m%60+'m'}
+function hourly(){const income=num('income'),tax=num('tax');if(!Number.isFinite(income)||income<=0||!Number.isFinite(tax)||tax<0||tax>=100)return 0;return income*(1-tax/100)/($('incomeType').value==='annual'?2080:$('incomeType').value==='monthly'?2080/12:1)}
+function valid(){return hourly()>0&&num('price')>0&&num('price')<=100000000&&num('goalAmount')>0&&$('itemName').value.trim()&&$('goalName').value.trim()}
+function render(){
+const r=hourly(),p=Math.max(0,num('price')||0),g=num('goalAmount'), pct=g>0?p/g*100:0;
+$('rate').textContent=money(r);
+$('life').textContent=r>0?duration(p/r*60):'—';
+$('theft').textContent=g>0?pct.toLocaleString('en-US',{maximumFractionDigits:2})+'%':'—';
+$('goalNote').textContent='of '+($('goalName').value.trim()||'your goal');
+$('goalFill').style.width=Math.min(100,Math.max(0,pct))+'%';
+const monthly=frequency==='monthly',i=.08/12;
+const hours=r>0?p/r:0;
+const shiftHours=hours>8 ? (hours%8 || 8) : hours;
+const bar=$('shiftBar');bar.replaceChildren();
+for(let n=0;n<16;n++){const cell=element('span','segment');const ink=element('i');ink.style.width=Math.min(100,Math.max(0,(shiftHours*2-n)*100))+'%';cell.append(ink);bar.append(cell)}
+$('shiftNote').textContent=hours>8 ? (Math.ceil(hours/8)+' shifts · final shift shown') : '8-hour workday';
+const future=monthly?p*Math.expm1(60*Math.log1p(i))/i:p*Math.pow(1+i,60);
+$('future').textContent=money(future);
+$('growth').textContent='+'+money(Math.max(0,future-p*(monthly?60:1)))+' lost growth';
+$('paid').textContent=money(p*(monthly?60:1));
+$('futureNote').textContent=monthly?'60 monthly deposits at 8% annual return':'One-time investment at 8% annual return';
+$('lifeNote').textContent=monthly?'Post-tax work per month':'Post-tax work for this payment';
+$('trophy').textContent=money(state.savedMoney)+' · '+duration(state.savedMinutes);
+$('freeze').disabled=$('buy').disabled=!valid();
+$('once').setAttribute('aria-pressed',String(!monthly));$('monthly').setAttribute('aria-pressed',String(monthly));
+}
+function setFrequency(f){frequency=f;render()}
+function incomeLabel(){$('incomeLabel').textContent={hourly:'Hourly wage ($)',annual:'Annual salary ($)',monthly:'Monthly income ($)'}[$('incomeType').value]}
+for(const id of ['incomeType','income','tax','goalName','goalAmount']){$(id).value=state[id];$(id).addEventListener('input',()=>{state[id]=$(id).value;incomeLabel();save();render()})}
+for(const id of ['itemName','price'])$(id).addEventListener('input',render);
+$('once').onclick=()=>setFrequency('once');$('monthly').onclick=()=>setFrequency('monthly');
+const presets={latte:['Iced Latte',6.5,'once'],shoes:['Sneakers',140,'once'],stream:['Streaming Service',19.99,'monthly']};
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const [n,p,f]=presets[b.dataset.preset];$('itemName').value=n;$('price').value=p.toFixed(2);setFrequency(f)});
+let toastTimeout;
+function notify(s){const el=$('notice');el.textContent=s;el.classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('visible'),3800)}
+function celebrate(){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const layer=$('confetti');layer.replaceChildren();
+for(let n=0;n<34;n++){const piece=element('i','confetti-piece');piece.style.left=(70+Math.random()*22)+'%';piece.style.top='65px';piece.style.background=['#54e6b2','#a7f3d0','#2dd4bf'][n%3];piece.style.setProperty('--dx',((Math.random()-.5)*380)+'px');piece.style.setProperty('--dy',(70+Math.random()*220)+'px');piece.style.setProperty('--rot',((Math.random()-.5)*900)+'deg');layer.append(piece)}
+setTimeout(()=>layer.replaceChildren(),1300)
+}
+let trophyFrame=0;
+function animateTrophy(oldMoney,oldMinutes){
+cancelAnimationFrame(trophyFrame);
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const start=performance.now(),endMoney=state.savedMoney,endMinutes=state.savedMinutes;
+function frame(t){const f=Math.min(1,(t-start)/650),e=1-Math.pow(1-f,3);$('trophy').textContent=money(oldMoney+(endMoney-oldMoney)*e)+' · '+duration(oldMinutes+(endMinutes-oldMinutes)*e);if(f<1)trophyFrame=requestAnimationFrame(frame)}
+trophyFrame=requestAnimationFrame(frame)
+}
+function now(){return Date.now()}
+$('freeze').onclick=()=>{if(!valid())return;state.vault.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),name:$('itemName').value.trim(),price:num('price'),frequency,minutes:num('price')/hourly()*60,until:now()+DAY});save();renderVault();notify('Item frozen for 24 hours.')};
+$('buy').onclick=()=>{if(!valid())return;notify('Logged: That cost '+duration(num('price')/hourly()*60)+' of work. Next time, try the vault.');};
+function element(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function finish(id,saved){const item=state.vault.find(v=>v.id===id);if(!item||item.until>now())return;const oldMoney=state.savedMoney,oldMinutes=state.savedMinutes;if(saved){state.savedMoney+=item.price;state.savedMinutes+=item.minutes}state.vault=state.vault.filter(v=>v.id!==id);save();render();renderVault();if(saved){animateTrophy(oldMoney,oldMinutes);celebrate()}notify(saved?'Added to your savings trophy.':'Decision recorded. No savings counted.')}
+function renderVault(){
+const root=$('vault');root.replaceChildren();$('count').textContent=state.vault.length+' item'+(state.vault.length===1?'':'s');
+if(!state.vault.length)root.append(element('div','empty','Your vault is empty. Freeze an item above to start.'));
+for(const item of state.vault){
+const card=element('div','entry');const row=element('div','row');const title=element('div','vault-title');const lock=element('span','lock-wrap');lock.innerHTML='<svg class="icon btn-icon" aria-hidden="true"><use href="#ic-lock"/></svg>';title.append(lock,element('h3','',item.name));row.append(title);const timer=element('span','timer');timer.dataset.until=item.until;row.append(timer);card.append(row,element('p','',money(item.price)+(item.frequency==='monthly'?' / month':'')+' · '+duration(item.minutes)+' of work'));
+const track=element('div','vault-progress');const progress=element('i');progress.dataset.progressUntil=item.until;track.append(progress);card.append(track);
+const prompt=element('div','decision');prompt.dataset.until=item.until;
+prompt.append(element('p','','Do you still want this?'));const actions=element('div','actions');const no=element('button','primary','No, I Survived!');const yes=element('button','secondary','Yes, Buy It');no.onclick=()=>finish(item.id,true);yes.onclick=()=>finish(item.id,false);actions.append(no,yes);prompt.append(actions);card.append(prompt);root.append(card);
+}tick();
+}
+function tick(){document.querySelectorAll('[data-progress-until]').forEach(e=>{e.style.width=Math.min(100,Math.max(0,(Number(e.dataset.progressUntil)-now())/DAY*100))+'%'});document.querySelectorAll('[data-until]').forEach(e=>{const left=Math.max(0,Number(e.dataset.until)-now());if(e.classList.contains('decision')){e.classList.toggle('hidden',left>0)}else{const s=Math.ceil(left/1000);e.textContent=left<=0?'Ready to decide':String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}})}
+$('fast').onclick=()=>{if(!state.vault.length){notify('Freeze an item first to try the demo.');return}for(const item of state.vault)item.until=Math.max(0,item.until-DAY);save();renderVault();notify('Vault timers advanced 24 hours. Decide on your frozen items.');};
+incomeLabel();render();renderVault();setInterval(tick,1000);
+if(!storageOK)notify('Browser storage is unavailable. Changes may not persist.');
+</script>
+<script>
+(function(){
+'use strict';
+const el=id=>document.getElementById(id);
+const key='regret-o-meter-smart-ledger-v1';
+const example='-> Earns 10 from parents\n-> Earns 40 from selling\n-> Rent is 20\nSaving up for summer trip!';
+let book={text:example,includeSettled:false};
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||'null');
+ if(saved&&typeof saved.text==='string')book={text:saved.text,includeSettled:!!saved.includeSettled};
+}catch(e){}
+function persist(){try{localStorage.setItem(key,JSON.stringify(book))}catch(e){el('ledgerHelp').textContent='Browser storage is unavailable. Your notebook will last only until this page closes.'}}
+const currency=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const income=/\b(earn|earns|earned|income|sell|selling|sold|got|received|allowance|paycheck)\b/i;
+const expense=/\b(rent|spend|spent|buy|bought|cost|pay|paid|owe|bill|subscription)\b/i;
+function parseLine(line){
+ const m=line.match(/^(\s*)(->|\[ \]|\[[xX]\]|[-*])\s*(.*)$/);
+ if(!m)return {bullet:false,text:line};
+ const compactNegative=m[2]==='-' && /^\d/.test(line.trimStart().slice(1));
+ return {bullet:true,indent:m[1],marker:m[2],checked:/^\[[xX]\]$/.test(m[2]),text:m[3],compactNegative};
+}
+function amounts(line){
+ if(!line.bullet)return {in:0,out:0};
+ let incoming=0,outgoing=0;
+ const text=line.text;
+ const fallback=expense.test(text)?-1:income.test(text)?1:0;
+ const re=/([+-]\s*\$?\s*|\$\s*[+-]?\s*|)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)/g;
+ let m;
+ while((m=re.exec(text))){
+   const value=Number(m[2].replace(/,/g,''));
+   if(!Number.isFinite(value))continue;
+   const sign=m[1].includes('-')?-1:m[1].includes('+')?1:line.compactNegative?-1:fallback;
+   if(sign>0)incoming+=value;
+   if(sign<0)outgoing+=value;
+ }
+ return {in:Math.round(incoming*100)/100,out:Math.round(outgoing*100)/100};
+}
+function lines(){return book.text.split('\n')}
+function writeLine(index,value){
+ const all=lines();all[index]=value;book.text=all.join('\n');el('ledgerText').value=book.text;persist();
+}
+function summary(){
+ let incoming=0,outgoing=0;
+ for(const raw of lines()){
+  const line=parseLine(raw);
+  if(!line.bullet||line.checked&&!book.includeSettled)continue;
+  const a=amounts(line);incoming+=a.in;outgoing+=a.out;
+ }
+ incoming=Math.round(incoming*100)/100;outgoing=Math.round(outgoing*100)/100;
+ const net=Math.round((incoming-outgoing)*100)/100;
+ el('totalIn').textContent='+'+currency(incoming);
+ el('totalOut').textContent='-'+currency(outgoing);
+ el('netTotal').textContent=(net<0?'-':'')+currency(Math.abs(net));
+ el('netTotal').className=net<0?'negative':net>0?'positive':'';
+}
+function badgeFor(badge,line){
+ const a=amounts(line);
+ if(!a.in&&!a.out){badge.className='ledger-badge neutral';badge.textContent='Unparsed';return}
+ badge.className='ledger-badge '+(a.in&&a.out?'neutral':a.in?'in':'out');
+ badge.textContent=(a.in?'+'+currency(a.in):'')+(a.in&&a.out?' / ':'')+(a.out?'-'+currency(a.out):'');
+}
+function renderRows(){
+ const root=el('ledgerRows');root.replaceChildren();
+ lines().forEach((raw,index)=>{
+  const line=parseLine(raw);
+  if(!line.bullet){
+   if(raw.trim()){const note=document.createElement('div');note.className='ledger-note';note.textContent=raw;root.append(note)}
+   return;
+  }
+  const row=document.createElement('div');row.className='ledger-row'+(line.checked?' settled':'');
+  const check=document.createElement('input');check.type='checkbox';check.checked=line.checked;check.setAttribute('aria-label','Mark item '+(index+1)+' settled');
+  const input=document.createElement('input');input.type='text';input.value=(line.compactNegative?'-':'')+line.text;input.setAttribute('aria-label','Edit checklist item '+(index+1));
+  const badge=document.createElement('span');badgeFor(badge,line);
+  function update(){
+   const marker=check.checked?'[x]':'[ ]';
+   writeLine(index,line.indent+marker+' '+input.value);
+   const updated=parseLine(lines()[index]);
+   row.classList.toggle('settled',check.checked);badgeFor(badge,updated);summary();
+  }
+  check.addEventListener('change',update);
+  input.addEventListener('input',update);
+  row.append(check,input,badge);root.append(row);
+ });
+ summary();
+}
+el('ledgerText').value=book.text;
+el('includeSettled').checked=book.includeSettled;
+el('ledgerText').addEventListener('input',()=>{book.text=el('ledgerText').value;persist();renderRows()});
+el('includeSettled').addEventListener('change',()=>{book.includeSettled=el('includeSettled').checked;persist();summary()});
+el('addLedgerLine').addEventListener('click',()=>{
+ const box=el('ledgerText');
+ book.text=book.text+(book.text&&!book.text.endsWith('\n')?'\n':'')+'[ ] ';
+ box.value=book.text;persist();renderRows();box.focus();box.setSelectionRange(box.value.length,box.value.length);
+});
+function selectView(ledger){
+ el('calculatorView').classList.toggle('hidden',ledger);
+ el('ledgerView').classList.toggle('hidden',!ledger);
+ el('tabCalculator').setAttribute('aria-selected',String(!ledger));
+ el('tabLedger').setAttribute('aria-selected',String(ledger));
+}
+el('tabCalculator').addEventListener('click',()=>selectView(false));
+el('tabLedger').addEventListener('click',()=>selectView(true));
+renderRows();
+})();
+</script>
+</body>
+</html>
